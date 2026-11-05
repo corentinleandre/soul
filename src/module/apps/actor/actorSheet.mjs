@@ -124,6 +124,15 @@ export class SOULActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
     context.stats = stats;
 
     //prepare wether tabs should be present in menu
+    let subname = "";
+    if((this.actor.itemTypes["race"]?.length ?? 0) > 0){
+      subname += this.actor.itemTypes["race"][0].name;
+    }
+    if((this.actor.itemTypes["caste"]?.length ?? 0) > 0){
+      subname = this.actor.itemTypes["caste"][0].name + (subname.length > 0 ? " " : "") + subname;
+    }
+
+    context.actor.subname = subname;
 
 
     return context;

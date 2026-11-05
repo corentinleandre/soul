@@ -11,7 +11,14 @@
     data-tooltip="{{actor.name}}"
     height="100" width="100"
     >
-    {{formInput actorFields.name value=actor.name}}
+    <div class="flexcol">
+      <div class="soul-input">
+        {{formInput actorFields.name value=actor.name}}
+      </div>
+      <div class="flexrow">
+        {{actor.subname}}
+      </div>
+    </div>
   </div>
   <div class="flexrow">
     <div class="stats grid grid-3row grid-flow-horizontal grid-align-center">
@@ -20,8 +27,8 @@
       <div class="label-black">{{localize 'SOUL.Stats.base'}}</div>
       <div class="label-black">{{localize 'SOUL.Stats.bonus'}}</div>
 
-      {{#each stats as |stat name|}}
       <!-- stats auto -->
+      {{#each stats as |stat name|}}
       <div class="label-brown">{{localize stat.shorthand}}</div>
       <div class="soul-tile">{{stat.value}}</div>
       <div class="soul-tile">{{stat.bonus}}</div>

@@ -45,7 +45,6 @@ import { localizeHelper } from "./src/module/helpers/utils.mjs";
 
 Hooks.once("init", () => {
 
-
   CONFIG.SOUL = SOUL;
 
   // Assign document classes
