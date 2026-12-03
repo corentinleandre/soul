@@ -9,8 +9,8 @@
     "build:css": "lessc less/soul.less soul.css",
     "createSymlinks": "node ./tools/create-symlinks.mjs",
     "postinstall": "npm run createSymlinks",
-    "lint": "eslint soul.mjs src/module/**/* templates/**/*",
-    "lint:fix": "eslint --fix soul.mjs src/module/**/* templates/**/*"
+    "lint": "eslint soul.mjs src/**/* templates/**/*",
+    "lint:fix": "eslint --fix soul.mjs src/**/* templates/**/*"
   },
   "repository": {
     "type": "git",

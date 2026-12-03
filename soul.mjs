@@ -1,47 +1,47 @@
 // Sheet imports
-import * as apps from "./src/module/apps/_module.mjs";
+import * as apps from "./src/apps/_module.mjs";
 // ---- Actors
-import { SOULActorSheet } from "./src/module/apps/actor/actorSheet.mjs";
+import { SOULActorSheet } from "./src/apps/actor/actorSheet.mjs";
 // ---- Items
-import { SOULItemSheet } from "./src/module/apps/item/itemSheet.mjs";
-import { SOULSkillSheet } from "./src/module/apps/item/skillSheet.mjs";
-import { SOULRaceSheet } from "./src/module/apps/item/raceSheet.mjs";
-import { SOULCasteSheet } from "./src/module/apps/item/casteSheet.mjs";
-import { SOULInnateSheet } from "./src/module/apps/item/innateSheet.mjs";
-import { SOULScarSheet } from "./src/module/apps/item/scarSheet.mjs";
+import { SOULItemSheet } from "./src/apps/item/itemSheet.mjs";
+import { SOULSkillSheet } from "./src/apps/item/skillSheet.mjs";
+import { SOULRaceSheet } from "./src/apps/item/raceSheet.mjs";
+import { SOULCasteSheet } from "./src/apps/item/casteSheet.mjs";
+import { SOULInnateSheet } from "./src/apps/item/innateSheet.mjs";
+import { SOULScarSheet } from "./src/apps/item/scarSheet.mjs";
 
 // DataModel imports
 // ---- Actors
-import BaseModel from "./src/module/data/actor/base.mjs";
+import BaseModel from "./src/data/actor/base.mjs";
 // ---- Items
-import Skill from "./src/module/data/item/skill.mjs";
-import Race from "./src/module/data/item/race.mjs";
-import Caste from "./src/module/data/item/caste.mjs";
-import Innate from "./src/module/data/item/innate.mjs";
-import Scar from "./src/module/data/item/scar.mjs";
+import Skill from "./src/data/item/skill.mjs";
+import Race from "./src/data/item/race.mjs";
+import Caste from "./src/data/item/caste.mjs";
+import Innate from "./src/data/item/innate.mjs";
+import Scar from "./src/data/item/scar.mjs";
 // ---- Comabatant
-import Player from "./src/module/data/combatant/player.mjs";
+import Player from "./src/data/combatant/player.mjs";
 
 // Document imports
-import SOULActiveEffect from "./src/module/documents/SOULActiveEffect.mjs";
-import SOULActor from "./src/module/documents/SOULActor.mjs";
-import SOULCard from "./src/module/documents/SOULCard.mjs";
-import SOULCards from "./src/module/documents/SOULCards.mjs";
-import SOULChatMessage from "./src/module/documents/SOULChatMessage.mjs";
-import SOULCombat from "./src/module/documents/SOULCombat.mjs";
-import SOULCombatant from "./src/module/documents/SOULCombatant.mjs";
-import SOULItem from "./src/module/documents/SOULItem.mjs";
-import SOULScene from "./src/module/documents/SOULScene.mjs";
-import SOULUser from "./src/module/documents/SOULUser.mjs";
+import SOULActiveEffect from "./src/documents/SOULActiveEffect.mjs";
+import SOULActor from "./src/documents/SOULActor.mjs";
+import SOULCard from "./src/documents/SOULCard.mjs";
+import SOULCards from "./src/documents/SOULCards.mjs";
+import SOULChatMessage from "./src/documents/SOULChatMessage.mjs";
+import SOULCombat from "./src/documents/SOULCombat.mjs";
+import SOULCombatant from "./src/documents/SOULCombatant.mjs";
+import SOULItem from "./src/documents/SOULItem.mjs";
+import SOULScene from "./src/documents/SOULScene.mjs";
+import SOULUser from "./src/documents/SOULUser.mjs";
 
 // System import
-import TagManager from "./src/module/system/tag-manager.mjs";
-import registerHooks from "./src/module/system/hooks.mjs";
+import TagManager from "./src/system/tag-manager.mjs";
+import registerHooks from "./src/system/hooks.mjs";
 
 //Other imports
-import SOUL from "./src/module/config.mjs";
-import * as utils from "./src/module/utils.mjs";
-import { localizeHelper } from "./src/module/helpers/utils.mjs";
+import SOUL from "./src/config.mjs";
+import * as utils from "./src/utils.mjs";
+import { localizeHelper } from "./src/helpers/utils.mjs";
 
 /* -------------------------------------------- */
 /*  Foundry VTT Initialization                  */
