@@ -102,7 +102,7 @@ export default class SOULCombat extends foundry.documents.Combat {
     const type = data.type || defaultType;
 
     // Render the document creation form
-    template ??= systemPath("templates/combat/create-dialog.hbs");
+    template ??= systemPath("templates/dialog/combat/create-dialog.hbs");
     const html = await foundry.applications.handlebars.renderTemplate(template, {
       hasTypes, type,
       name: data.name || "",

@@ -25,7 +25,7 @@ export default class Skill extends ItemDataModel.mixin(Descending) {
   static defineSchema(){
     return {
       ...super.defineSchema(),
-      type: new StringField({required:true, choices:CONFIG.SOUL.skillTypes, initial:"advanced"}),
+      type: new StringField({required:true, choices:game.soul.config.skillTypes, initial:"advanced"}),
       skillId: new StringField({required:true, initial:"Skill"}),
       skillLabel: new StringField({required:true, initial:"SOUL.Skills.skill"}),
       subskillId: new StringField(),
@@ -34,7 +34,7 @@ export default class Skill extends ItemDataModel.mixin(Descending) {
       level: new NumberField({required: true, integer: true, min: -1, initial: -1}),
       maxLevel: new NumberField({required: true, integer:true, min: -1, initial: -1}),
       maxMod: new NumberField({integer:true, initial:0}),
-      stat: new StringField({required:true, choices:CONFIG.SOUL.stats, initial:"intelligence"}),
+      stat: new StringField({required:true, choices:game.soul.config.stats, initial:"intelligence"}),
       modifier: new NumberField({integer: true, initial:0})
     }
   }

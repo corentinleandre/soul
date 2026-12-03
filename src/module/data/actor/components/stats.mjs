@@ -16,7 +16,7 @@ export class StatsModel extends SystemDataModel {
   static defineSchema(){
     let statSchema = {};
 
-    for(const stat in CONFIG.SOUL.stats){
+    for(const stat in game.soul.config.stats){
       statSchema[stat] = new StatField();
     }
 
@@ -35,7 +35,7 @@ export class StatsModel extends SystemDataModel {
    * Compute all the stats for this stat model
    */
   computeStats(){
-    for(const stat in CONFIG.SOUL.stats){
+    for(const stat in game.soul.config.stats){
       this.computeStat(stat);
     }
   }
@@ -46,7 +46,7 @@ export class StatsModel extends SystemDataModel {
    */
   computeStat(stat){
     // Dont compute bullshit
-    if(!Object.keys(CONFIG.SOUL.stats).includes(stat)){
+    if(!Object.keys(game.soul.config.stats).includes(stat)){
       return;
     }
     this._computeStatValue(stat)

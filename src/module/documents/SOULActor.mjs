@@ -40,7 +40,7 @@ export default class SOULActor extends foundry.documents.Actor {
 
   derive(item){
     if(item.system.metadata.hasStats ?? false){
-      for(const stat in CONFIG.SOUL.stats){
+      for(const stat in game.soul.config.stats){
         if(item.system.metadata.permanent ?? false){
           this.system[stat].base += item.system[stat] ?? 0;
         }else{
@@ -49,7 +49,7 @@ export default class SOULActor extends foundry.documents.Actor {
       }
     }
     if(item.system.metadata.hasCharacteristics ?? false){
-      for(const char in CONFIG.SOUL.characteristics){
+      for(const char in game.soul.config.characteristics){
         if(item.system.metadata.permanent ?? false){
           this.system[char].base += item.system[char] ?? 0;
         }else{

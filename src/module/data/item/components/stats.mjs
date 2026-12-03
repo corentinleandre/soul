@@ -16,7 +16,7 @@ export default class StatsModel extends SystemDataModel {
   static defineSchema(){
     let statSchema = {};
 
-    for(const stat in CONFIG.SOUL.stats){
+    for(const stat in game.soul.config.stats){
       statSchema[stat] = new NumberField();
     }
 

@@ -45,14 +45,14 @@ export class SOULItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemShe
   /** @inheritdoc */
   static PARTS = {
     header: {
-      template: systemPath("templates/item/header.hbs"),
+      template: systemPath("templates/sheets/item/header.hbs"),
     },
     tabs: {
       // Foundry-provided generic template
-      template: systemPath("templates/shared/tab-navigation.hbs"),
+      template: systemPath("templates/sheets/shared/tab-navigation.hbs"),
     },
     effects: {
-      template: systemPath("templates/shared/effects.hbs"),
+      template: systemPath("templates/sheets/shared/effects.hbs"),
       scrollable: [""],
     },
   };
@@ -126,12 +126,12 @@ export class SOULItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemShe
   _prepareStats(context){
     if(this.item.system.metadata.hasStats ?? false){
       let stats = {}
-      for(const stat in CONFIG.SOUL.stats){
+      for(const stat in game.soul.config.stats){
         stats[stat] = {value: this.item.system[stat]}
         stats[stat].field = this.item.system.schema.fields[stat]
 
-        stats[stat].label = CONFIG.SOUL.stats[stat].label
-        stats[stat].shorthand = CONFIG.SOUL.stats[stat].shorthand
+        stats[stat].label = game.soul.config.stats[stat].label
+        stats[stat].shorthand = game.soul.config.stats[stat].shorthand
       }
       context.stats = stats;
     }
@@ -142,12 +142,12 @@ export class SOULItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemShe
   _prepareCharacteristics(context){
     if(this.item.system.metadata.hasCharacteristics ?? false){
       let characteristics = {}
-      for(const char in CONFIG.SOUL.characteristics){
+      for(const char in game.soul.config.characteristics){
         characteristics[char] = {value: this.item.system[char]}
         characteristics[char].field = this.item.system.schema.fields[char]
 
-        characteristics[char].label = CONFIG.SOUL.characteristics[char].label
-        characteristics[char].shorthand = CONFIG.SOUL.characteristics[char].shorthand
+        characteristics[char].label = game.soul.config.characteristics[char].label
+        characteristics[char].shorthand = game.soul.config.characteristics[char].shorthand
       }
       context.characteristics = characteristics;
     }

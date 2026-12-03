@@ -12,8 +12,8 @@
 export async function preloadHandlebarsTemplates() {
   const partials = [
     // ItemSheet parts partials
-    "systems/soul/templates/item/parts/stats.hbs",
-    "systems/soul/templates/item/parts/characteristics.hbs"
+    "systems/soul/templates/sheets/item/parts/stats.hbs",
+    "systems/soul/templates/sheets/item/parts/characteristics.hbs"
   ];
 
   const paths = {};

@@ -16,7 +16,7 @@ export class CharacteristicsModel extends SystemDataModel {
   static defineSchema(){
     let charSchema = {};
 
-    for(const char in CONFIG.SOUL.characteristics){
+    for(const char in game.soul.config.characteristics){
       charSchema[char] = new CharacteristicField();
     }
 
@@ -35,7 +35,7 @@ export class CharacteristicsModel extends SystemDataModel {
    * Compute all characteristics, updating their mins, maxes and bases
    */
   computeCharacteristics(){
-    for(const char in CONFIG.SOUL.characteristics){
+    for(const char in game.soul.config.characteristics){
       this.computeCharacteristic(char);
     }
   }
@@ -47,13 +47,13 @@ export class CharacteristicsModel extends SystemDataModel {
    */
   computeCharacteristic(char, options = {max:true, min:true, base:true}){
     //Don't compute bullshit
-    if(!Object.keys(CONFIG.SOUL.characteristics).includes(char)){
+    if(!Object.keys(game.soul.config.characteristics).includes(char)){
       return;
     }
 
     for(const option in options){
       //if the option exists, compute it.
-      if(options[option] && Object.keys(CONFIG.SOUL.characteristics[char]).includes(option)){
+      if(options[option] && Object.keys(game.soul.config.characteristics[char]).includes(option)){
         this._computeCharOption(char, option);
       }
     }
@@ -67,7 +67,7 @@ export class CharacteristicsModel extends SystemDataModel {
   _computeCharOption(char, option){
     //check if config has a max (char is already checked as included)
     //If not, return
-    const toCompute = CONFIG.SOUL.characteristics[char][option];
+    const toCompute = game.soul.config.characteristics[char][option];
     let computedVal = 0;
 
     //compute max
@@ -101,7 +101,7 @@ export class CharacteristicsModel extends SystemDataModel {
   /* -------------------------------------------- */
 
   clampCharacteristics(){
-    for(const char in CONFIG.SOUL.characteristics){
+    for(const char in game.soul.config.characteristics){
       this.clampCharacteristic(char);
     }
   }
@@ -111,7 +111,7 @@ export class CharacteristicsModel extends SystemDataModel {
    * @param {*} char the characteristic that needs clamping
    */
   clampCharacteristic(char){
-    if(!Object.keys(CONFIG.SOUL.characteristics).includes(char)){
+    if(!Object.keys(game.soul.config.characteristics).includes(char)){
       return;
     }
 

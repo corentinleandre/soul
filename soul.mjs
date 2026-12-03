@@ -34,6 +34,10 @@ import SOULItem from "./src/module/documents/SOULItem.mjs";
 import SOULScene from "./src/module/documents/SOULScene.mjs";
 import SOULUser from "./src/module/documents/SOULUser.mjs";
 
+// System import
+import TagManager from "./src/module/system/tag-manager.mjs";
+import registerHooks from "./src/module/system/hooks.mjs";
+
 //Other imports
 import SOUL from "./src/module/config.mjs";
 import * as utils from "./src/module/utils.mjs";
@@ -44,8 +48,6 @@ import { localizeHelper } from "./src/module/helpers/utils.mjs";
 /* -------------------------------------------- */
 
 Hooks.once("init", () => {
-
-  CONFIG.SOUL = SOUL;
 
   // Assign document classes
   CONFIG.ActiveEffect.documentClass = SOULActiveEffect;
@@ -105,6 +107,11 @@ Hooks.once("init", () => {
     types : ["scar"], makeDefault: true, label: "SOUL.Sheets.Labels.scarSheet"
   })
 
+  game.soul = {
+    config: SOUL,
+    tags: new TagManager()
+  }
+
   //preload handlebars partials
   utils.preloadHandlebarsTemplates();
 
@@ -112,9 +119,6 @@ Hooks.once("init", () => {
   CONFIG.ui.combat = apps.Combat.SOULCombatTracker;
 });
 
-Hooks.once("i18nInit", () => {
-  // Localizing the system's CONFIG object
-  localizeHelper(CONFIG.SOUL);
-});
+registerHooks();
 
 Hooks.on("renderCombatantConfig", apps.Combatant.hooks.renderCombatantConfig);

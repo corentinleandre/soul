@@ -24,7 +24,7 @@ export default class Scar extends ItemDataModel.mixin(StatsModel, Characteristic
   static defineSchema(){
     return {
       ...super.defineSchema(),
-      type: new StringField({required:true, choices: CONFIG.SOUL.scarType, initial:"magical"})
+      type: new StringField({required:true, choices: game.soul.config.scarType, initial:"magical"})
     }
   }
 

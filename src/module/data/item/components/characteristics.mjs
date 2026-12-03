@@ -16,7 +16,7 @@ export default class CharacteristicsModel extends SystemDataModel {
   static defineSchema(){
     let charSchema = {};
 
-    for(const char in CONFIG.SOUL.characteristics){
+    for(const char in game.soul.config.characteristics){
       charSchema[char] = new NumberField();
     }
 

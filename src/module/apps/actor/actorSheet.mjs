@@ -57,29 +57,29 @@ export class SOULActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
   /** @inheritdoc */
   static PARTS = {
     header: {
-      template: systemPath("templates/actor/header.hbs"),
+      template: systemPath("templates/sheets/actor/header.hbs"),
     },
     tabs: {
-      template: systemPath("templates/shared/tab-navigation.hbs"),
+      template: systemPath("templates/sheets/shared/tab-navigation.hbs"),
     },
     skills: {
-      template: systemPath("templates/actor/skills.hbs"),
+      template: systemPath("templates/sheets/actor/skills.hbs"),
       scrollable: [""],
     },
     items: {
-      template: systemPath("templates/actor/items.hbs"),
+      template: systemPath("templates/sheets/actor/items.hbs"),
       scrollable: [""],
     },
     stats: {
-      template: systemPath("templates/actor/stats.hbs"),
+      template: systemPath("templates/sheets/actor/stats.hbs"),
       scrollable: [""],
     },
     characteristics: {
-      template: systemPath("templates/actor/characteristics.hbs"),
+      template: systemPath("templates/sheets/actor/characteristics.hbs"),
       scrollable: [""],
     },
     effects: {
-      template: systemPath("templates/shared/effects.hbs"),
+      template: systemPath("templates/sheets/shared/effects.hbs"),
       scrollable: [""],
     },
   };
@@ -114,12 +114,12 @@ export class SOULActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
 
     // clean ? IDK but does exactly what I want
     let stats = {}
-    for(const stat in CONFIG.SOUL.stats){
+    for(const stat in game.soul.config.stats){
       stats[stat] = this.actor.system[stat]
       stats[stat].field = this.actor.system.schema.fields[stat].fields.base
 
-      stats[stat].label = CONFIG.SOUL.stats[stat].label
-      stats[stat].shorthand = CONFIG.SOUL.stats[stat].shorthand
+      stats[stat].label = game.soul.config.stats[stat].label
+      stats[stat].shorthand = game.soul.config.stats[stat].shorthand
     }
     context.stats = stats;
 
@@ -179,7 +179,7 @@ export class SOULActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
           skills[skill.name] = skill;
           skills[skill.name].fields = skill.system.schema.fields;
 
-          skills[skill.name].statLabel = CONFIG.SOUL.stats[skill.system.stat]?.shorthand ?? skill.stat;
+          skills[skill.name].statLabel = game.soul.config.stats[skill.system.stat]?.shorthand ?? skill.stat;
 
           if(skillTypes[skill.system.type] == undefined){
             skillTypes[skill.system.type] = {
@@ -191,7 +191,7 @@ export class SOULActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
           skillTypes[skill.system.type].values[skill.name] = skill;
           skillTypes[skill.system.type].values[skill.name].fields = skill.system.schema.fields;
 
-          skillTypes[skill.system.type].values[skill.name].statLabel = CONFIG.SOUL.stats[skill.system.stat]?.shorthand ?? skill.stat;
+          skillTypes[skill.system.type].values[skill.name].statLabel = game.soul.config.stats[skill.system.stat]?.shorthand ?? skill.stat;
         }
         context.skills = skills;
         context.skillTypes = skillTypes;
@@ -207,12 +207,12 @@ export class SOULActorSheet extends api.HandlebarsApplicationMixin(sheets.ActorS
         context.tab = context.tabs[partId];
         // clean ? IDK but does exactly what I want
         let characteristics = {}
-        for(const char in CONFIG.SOUL.characteristics){
+        for(const char in game.soul.config.characteristics){
           characteristics[char] = this.actor.system[char]
           characteristics[char].field = this.actor.system.schema.fields[char].fields.value
 
-          characteristics[char].label = CONFIG.SOUL.characteristics[char].label
-          characteristics[char].shorthand = CONFIG.SOUL.characteristics[char].shorthand
+          characteristics[char].label = game.soul.config.characteristics[char].label
+          characteristics[char].shorthand = game.soul.config.characteristics[char].shorthand
         }
         context.characteristics = characteristics;
         break;

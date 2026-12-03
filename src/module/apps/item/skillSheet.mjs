@@ -45,14 +45,14 @@ export class SOULSkillSheet extends SOULItemSheet {
   /** @inheritdoc */
   static PARTS = {
     header: {
-      template: systemPath("templates/item/header.hbs"),
+      template: systemPath("templates/sheets/item/header.hbs"),
     },
     tabs: {
       // Foundry-provided generic template
-      template: systemPath("templates/shared/tab-navigation.hbs"),
+      template: systemPath("templates/sheets/shared/tab-navigation.hbs"),
     },
     details: {
-      template: systemPath("templates/item/skill.hbs"),
+      template: systemPath("templates/sheets/item/skill.hbs"),
       scrollable: [""],
     },
   };
