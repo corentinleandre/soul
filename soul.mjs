@@ -41,7 +41,6 @@ import registerHooks from "./src/system/hooks.mjs";
 //Other imports
 import SOUL from "./src/config.mjs";
 import * as utils from "./src/utils.mjs";
-import { localizeHelper } from "./src/helpers/utils.mjs";
 
 /* -------------------------------------------- */
 /*  Foundry VTT Initialization                  */
