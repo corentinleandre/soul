@@ -1,5 +1,7 @@
-// Sheet imports
-import * as apps from "./src/apps/_module.mjs";
+// App imports
+// ---- Dialogs
+import { CharCreate } from "./src/apps/dialog/char-create.mjs"
+
 // ---- Actors
 import { SOULActorSheet } from "./src/apps/actor/actorSheet.mjs";
 // ---- Items
@@ -107,6 +109,9 @@ Hooks.once("init", () => {
   })
 
   game.soul = {
+    apps: {
+      CharCreate
+    },
     config: SOUL,
     tags: new TagManager()
   }

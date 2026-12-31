@@ -4,7 +4,7 @@ import { systemPath } from "../../constants.mjs";
 // this is object destructuring rather than an actual import
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
 
-class CharCreate extends HandlebarsApplicationMixin(ApplicationV2) {
+export class CharCreate extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static DEFAULT_OPTIONS = {
     tag: "form",
