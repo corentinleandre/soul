@@ -78,8 +78,9 @@ export class CharCreate extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** @override */
   _configureRenderOptions(options) {
-
-
+    // This fills in `options.parts` with an array of ALL part keys by default
+    // So we need to call `super` first
+    super._configureRenderOptions(options);
   }
 
   /**
